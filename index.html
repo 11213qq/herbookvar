@@ -3,46 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>herbookvar | Kitap Fiyat Karşılaştırma ve Sipariş</title>
+  <title>herbookvar — Kitap Fiyat Karşılaştırma</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f6f2;
+      --bg: #fafaf8;
       --surface: #ffffff;
-      --surface-soft: #f2f1ec;
-      --ink: #111827;
-      --muted: #64748b;
-      --line: rgba(15, 23, 42, 0.09);
-      --accent: #0d6e64;
-      --accent-hover: #0a5850;
-      --accent-soft: rgba(13, 110, 100, 0.09);
-      --accent-ink: #ffffff;
-      --gold: #b45309;
-      --gold-bg: #fef3c7;
+      --stage: #f3f2ee;
+      --ink: #171717;
+      --muted: #737373;
+      --line: rgba(23, 23, 23, 0.08);
+      --line-strong: rgba(23, 23, 23, 0.16);
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.08);
+      --btn-bg: #171717;
+      --btn-ink: #ffffff;
       --danger: #dc2626;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.14);
-      --shadow-lg: 0 24px 54px -16px rgba(15, 23, 42, 0.25);
     }
     html.dark {
-      --bg: #0c0f14;
-      --surface: #141922;
-      --surface-soft: #1b222e;
-      --ink: #f4f4f0;
-      --muted: #94a3b8;
-      --line: rgba(244, 244, 240, 0.09);
+      --bg: #0e0e10;
+      --surface: #161619;
+      --stage: #1d1d21;
+      --ink: #f5f5f4;
+      --muted: #a1a1aa;
+      --line: rgba(245, 245, 244, 0.08);
+      --line-strong: rgba(245, 245, 244, 0.18);
       --accent: #2dd4bf;
-      --accent-hover: #5eead4;
       --accent-soft: rgba(45, 212, 191, 0.12);
-      --accent-ink: #071715;
-      --gold: #fbbf24;
-      --gold-bg: rgba(251, 191, 36, 0.14);
+      --btn-bg: #f5f5f4;
+      --btn-ink: #0e0e10;
       --danger: #f87171;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 28px 60px -16px rgba(0, 0, 0, 0.65);
     }
     * { box-sizing: border-box; }
     body {
@@ -54,297 +46,320 @@
       -webkit-font-smoothing: antialiased;
       transition: background-color 220ms ease, color 220ms ease;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 640px) { .wrap { padding: 0 16px; } }
     .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Sleek announcement strip */
-    .top-strip {
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-    }
-    .top-strip .wrap { height: 30px; display: flex; align-items: center; justify-content: space-between; opacity: 0.92; }
-
-    /* Glass sticky header */
+    /* Minimal, quiet sticky header */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
-    .nav { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .logo {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 27px; font-weight: 700; letter-spacing: -0.03em;
       text-decoration: none; color: var(--ink); flex-shrink: 0;
     }
     .logo span { color: var(--accent); }
 
-    /* Pill search bar */
     .search-wrap {
-      flex: 1; max-width: 520px; display: flex; align-items: center;
-      background: var(--surface-soft); border: 1.5px solid var(--line);
-      border-radius: 999px; padding: 4px 4px 4px 18px;
-      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+      flex: 1; max-width: 460px; display: flex; align-items: center;
+      background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 999px; padding: 4px 4px 4px 16px;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
     }
-    .search-wrap:focus-within {
-      background: var(--surface);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-    }
+    .search-wrap:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px var(--line); }
     .search-wrap input {
       flex: 1; min-width: 0; border: none; background: transparent;
       color: var(--ink); font-size: 13.5px; font-family: inherit; outline: none;
     }
     .search-wrap input::placeholder { color: var(--muted); }
     .search-wrap button {
-      padding: 8px 18px; border: none; border-radius: 999px;
-      background: var(--accent); color: var(--accent-ink);
-      font-weight: 700; font-size: 12.5px; cursor: pointer;
-      transition: background-color 160ms ease, transform 160ms ease;
+      padding: 7px 15px; border: none; border-radius: 999px;
+      background: var(--btn-bg); color: var(--btn-ink);
+      font-weight: 600; font-size: 12px; cursor: pointer; font-family: inherit;
+      transition: opacity 150ms ease;
     }
-    .search-wrap button:hover { background: var(--accent-hover); transform: scale(1.02); }
+    .search-wrap button:hover { opacity: 0.85; }
+    @media (max-width: 780px) { .search-wrap { display: none; } }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: transparent; color: var(--ink); font-size: 12.5px; font-weight: 600;
       cursor: pointer; text-decoration: none; font-family: inherit;
-      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
     }
-    .btn:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .cart-badge {
-      background: var(--gold); color: #ffffff; border-radius: 999px;
-      min-width: 20px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 800;
+    .btn:hover { background: var(--stage); border-color: var(--ink); }
+    .btn-dark { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+    .btn-dark:hover { background: var(--btn-bg); opacity: 0.88; }
+    .cart-dot {
       display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: var(--accent); color: #ffffff; font-size: 10.5px; font-weight: 700;
     }
 
-    /* Refined category pill strip */
-    .cat-strip { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .cat-strip .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
-    .cat-strip .wrap::-webkit-scrollbar { display: none; }
+    /* Mobile search */
+    .mobile-search { display: none; padding: 12px 0 0; }
+    @media (max-width: 780px) { .mobile-search { display: flex; gap: 8px; } }
+    .mobile-search input {
+      flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--ink); font-size: 13.5px; font-family: inherit; outline: none;
+    }
+
+    /* Minimal filter bar */
+    .controls-section { padding: 28px 0 20px; }
+    .top-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .top-heading h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 600; letter-spacing: -0.025em; margin: 0;
+    }
+    .meta-count { font-size: 13px; color: var(--muted); }
+
+    .cat-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 14px;
+      border-bottom: 1px solid var(--line); scrollbar-width: none;
+    }
+    .cat-row::-webkit-scrollbar { display: none; }
     .cat-pill {
       padding: 7px 14px; border-radius: 999px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
-      cursor: pointer; white-space: nowrap; font-family: inherit;
-      transition: all 160ms ease;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; font-family: inherit; transition: all 160ms ease;
     }
-    .cat-pill:hover { color: var(--ink); background: var(--surface-soft); }
-    .cat-pill.active { background: var(--ink); color: var(--bg); }
+    .cat-pill:hover { color: var(--ink); background: var(--stage); }
+    .cat-pill.active { background: var(--ink); color: var(--bg); font-weight: 600; }
 
-    /* Layout */
-    .layout { display: grid; grid-template-columns: 256px 1fr; gap: 24px; padding: 24px 0 56px; align-items: start; }
-    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .search-wrap { display: none; } }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 14px;
+    }
+    .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .toggle-chip {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500;
+      color: var(--ink); cursor: pointer; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+    }
+    .toggle-chip input { accent-color: var(--accent); cursor: pointer; }
+    .select-clean {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; outline: none;
+    }
 
-    /* Sidebar panels */
-    .panel {
+    /* Optional collapsible filter panel */
+    .filter-drawer {
+      display: none; margin-top: 14px; padding: 16px 20px; border-radius: 14px;
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; padding: 16px; margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
+      grid-template-columns: 1fr auto; gap: 20px; align-items: center;
     }
-    .panel h2 {
-      margin: 0 0 12px; font-size: 11px; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
-    }
-    .check-row { display: flex; align-items: center; gap: 9px; font-size: 13px; margin-bottom: 8px; cursor: pointer; color: var(--ink); }
-    .check-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
-    .price-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .price-inputs input, .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 11px; font-size: 13px; border: 1px solid var(--line);
-      border-radius: 9px; background: var(--surface-soft); color: var(--ink);
-      font-family: inherit; outline: none; transition: border-color 160ms ease;
-    }
-    .price-inputs input:focus, .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--accent); background: var(--surface);
+    .filter-drawer.open { display: grid; }
+    @media (max-width: 700px) { .filter-drawer { grid-template-columns: 1fr; } }
+    .store-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .price-pair { display: flex; align-items: center; gap: 8px; }
+    .price-pair input {
+      width: 96px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line-strong);
+      background: var(--bg); color: var(--ink); font-size: 12.5px; font-family: inherit;
     }
 
-    /* Sort bar */
-    .sort-bar {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; padding: 14px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 18px; box-shadow: var(--shadow-sm);
+    /* Airy, boutique book grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 28px 22px; padding: 10px 0 48px;
     }
-    .sort-title { font-family: "Playfair Display", Georgia, serif; font-size: 20px; font-weight: 700; margin: 0; }
-    .sort-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .sort-tab {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface-soft); color: var(--ink); font-size: 12px; font-weight: 600;
-      cursor: pointer; font-family: inherit; transition: all 160ms ease;
-    }
-    .sort-tab:hover { border-color: var(--accent); }
-    .sort-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    @media (max-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 22px 18px; } }
+    @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; } }
 
-    /* Sleek book cards */
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    @media (max-width: 1140px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
     .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: transparent; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-    .cover {
-      aspect-ratio: 3 / 4; background: var(--surface-soft); border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; padding: 12px; overflow: hidden;
+    .card:hover { transform: translateY(-3px); }
+    .cover-stage {
+      position: relative; aspect-ratio: 3 / 4; background: var(--stage);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      padding: 18px; overflow: hidden;
     }
-    .cover img {
+    .cover-stage img {
       max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain;
-      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.14));
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .card:hover .cover img { transform: scale(1.045); }
-    .badge {
+    .card:hover .cover-stage img { transform: scale(1.04); }
+    .disc-tag {
+      position: absolute; top: 10px; left: 10px;
       font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: var(--gold-bg); color: var(--gold); letter-spacing: 0.01em;
-    }
-    .ship-tag {
-      font-size: 10.5px; font-weight: 700; color: var(--accent);
-      background: var(--accent-soft); padding: 3px 8px; border-radius: 999px;
+      background: var(--surface); color: var(--accent); border: 1px solid var(--line);
     }
     .title {
-      font-size: 14px; font-weight: 700; margin: 12px 0 3px; line-height: 1.35;
+      font-size: 14.5px; font-weight: 600; margin: 12px 0 2px; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-      overflow: hidden; min-height: 38px; color: var(--ink);
+      overflow: hidden; min-height: 39px; color: var(--ink); letter-spacing: -0.01em;
     }
-    .author { font-size: 12px; color: var(--muted); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
-    .price-row { display: flex; justify-content: space-between; align-items: baseline; }
-    .price { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
-    .fiyat-link { font-size: 11.5px; font-weight: 700; color: var(--accent); cursor: pointer; border: none; background: none; padding: 2px 0; font-family: inherit; }
-    .fiyat-link:hover { text-decoration: underline; }
-    .offers { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; }
-    .offers.open { display: block; }
-    .offer-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; gap: 6px; }
-    .card-btns { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .add-btn {
-      padding: 9px 8px; border-radius: 9px; border: none;
-      background: var(--accent); color: var(--accent-ink);
-      font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
-      transition: background-color 160ms ease, transform 160ms ease;
-    }
-    .add-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .go-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 9px 8px; border-radius: 9px; border: 1px solid var(--line);
-      background: var(--surface-soft); color: var(--ink);
-      font-size: 11.5px; font-weight: 600; text-decoration: none;
-      transition: border-color 160ms ease, color 160ms ease;
-    }
-    .go-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .author { font-size: 12.5px; color: var(--muted); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Cart Drawer & Checkout Modal */
-    .overlay { position: fixed; inset: 0; background: rgba(10, 14, 20, 0.55); backdrop-filter: blur(4px); z-index: 60; display: none; }
+    .card-bottom { margin-top: 10px; }
+    .price-line { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .price { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+    .store-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; justify-content: space-between; align-items: center; }
+    .store-meta strong { color: var(--accent); font-weight: 600; }
+    .offers-toggle { border: none; background: none; color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 0; font-family: inherit; }
+    .offers-toggle:hover { color: var(--ink); text-decoration: underline; }
+
+    .offers {
+      display: none; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--line); font-size: 11.5px;
+    }
+    .offers.open { display: block; }
+    .offer-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
+    .offer-row a { color: var(--ink); text-decoration: none; }
+    .offer-row a:hover { color: var(--accent); text-decoration: underline; }
+
+    .card-actions { margin-top: 10px; display: flex; gap: 6px; }
+    .add-btn {
+      flex: 1; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--btn-bg);
+      background: var(--btn-bg); color: var(--btn-ink);
+      font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: opacity 150ms ease;
+    }
+    .add-btn:hover { opacity: 0.86; }
+    .ext-btn {
+      padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color 150ms ease;
+    }
+    .ext-btn:hover { border-color: var(--ink); }
+
+    /* Drawer & Modals */
+    .overlay { position: fixed; inset: 0; background: rgba(10, 10, 12, 0.45); backdrop-filter: blur(4px); z-index: 60; display: none; }
     .overlay.open { display: block; }
     .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: 430px; max-width: 100vw;
+      position: fixed; top: 0; right: 0; bottom: 0; width: 410px; max-width: 100vw;
       background: var(--surface); border-left: 1px solid var(--line); z-index: 70;
-      display: none; flex-direction: column; box-shadow: var(--shadow-lg);
+      display: none; flex-direction: column;
     }
     .drawer.open { display: flex; }
-    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
-    .drawer-foot { padding: 18px 20px; border-top: 1px solid var(--line); background: var(--surface-soft); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 22px; }
+    .drawer-foot { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--bg); }
     .cart-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; }
-    .cart-item img { width: 50px; height: 66px; object-fit: contain; background: var(--surface-soft); border-radius: 6px; padding: 4px; flex-shrink: 0; }
-    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
-    .qty-box button { width: 28px; height: 28px; border: none; background: transparent; color: var(--ink); font-weight: 700; cursor: pointer; }
-    .qty-box button:hover { background: var(--surface-soft); }
-    .qty-box span { padding: 0 9px; font-size: 12.5px; font-weight: 700; }
+    .cart-item img { width: 46px; height: 62px; object-fit: contain; background: var(--stage); border-radius: 6px; padding: 4px; flex-shrink: 0; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+    .qty-box button { width: 26px; height: 26px; border: none; background: transparent; color: var(--ink); font-weight: 700; cursor: pointer; }
+    .qty-box span { padding: 0 8px; font-size: 12px; font-weight: 600; }
 
     .modal {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 560px; max-width: calc(100vw - 24px); max-height: calc(100vh - 32px);
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      width: 520px; max-width: calc(100vw - 24px); max-height: calc(100vh - 32px);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
       z-index: 80; display: none; flex-direction: column; overflow: hidden;
-      box-shadow: var(--shadow-lg);
     }
     .modal.open { display: flex; }
-    .modal-body { padding: 20px; overflow-y: auto; }
+    .modal-body { padding: 20px 22px; overflow-y: auto; }
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 12px; font-size: 13px; border: 1px solid var(--line-strong);
+      border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pay-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .pay-tab { padding: 10px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
-    .pay-tab.active { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+    .pay-tab { padding: 9px 6px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .pay-tab.active { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: var(--bg); padding: 11px 20px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; z-index: 90; display: none; box-shadow: var(--shadow-md);
+      background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 90; display: none;
     }
     .toast.show { display: block; }
-    footer { border-top: 1px solid var(--line); background: var(--surface); padding: 28px 0; font-size: 12.5px; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 12.5px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="top-strip">
-    <div class="wrap">
-      <span>D&amp;R · Kitapyurdu · BKM Kitap · İdefix · Amazon TR · Tek ekranda en iyi kitap fiyatları</span>
-      <span>3.167 kitap · 15.835 fiyat teklifi · Cloudflare Canlı Arama</span>
-    </div>
-  </div>
   <header>
     <div class="wrap nav">
       <a href="#" class="logo">her<span>book</span>var</a>
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="3.167+ kitapta ara veya D&amp;R'da canlı tarat..." />
+        <input id="q" type="search" placeholder="Kitap, yazar ara veya D&amp;R'da canlı tarat..." />
         <button id="searchBtn" type="button">Canlı Ara</button>
       </div>
       <div class="nav-actions">
-        <button id="ordersBtn" type="button" class="btn">Siparişlerim</button>
-        <button id="cartBtn" type="button" class="btn btn-primary">
-          Sepetim <span id="cartCount" class="cart-badge tabular">0</span>
+        <button id="ordersBtn" type="button" class="btn">Siparişler</button>
+        <button id="cartBtn" type="button" class="btn btn-dark">
+          Sepet <span id="cartCount" class="cart-dot tabular">0</span>
         </button>
         <button id="themeBtn" type="button" class="btn" aria-label="Tema değiştir">Gece</button>
       </div>
     </div>
   </header>
-  <div class="cat-strip"><div class="wrap" id="catStrip"></div></div>
 
-  <main class="wrap layout">
-    <aside>
-      <div class="panel">
-        <h2>Kargo Hesabı</h2>
-        <label class="check-row"><input id="ship" type="checkbox" /> <strong>Kargo Dahil Fiyatlar</strong></label>
+  <main class="wrap">
+    <div class="mobile-search">
+      <input id="qMobile" type="search" placeholder="Kitap veya yazar ara..." />
+      <button id="searchBtnMob" type="button" class="btn btn-dark">Ara</button>
+    </div>
+
+    <section class="controls-section">
+      <div class="top-heading">
+        <h1 id="headingTitle">Kitaplar</h1>
+        <span id="count" class="meta-count tabular"></span>
       </div>
-      <div class="panel">
-        <h2>En Ucuz Satıcı</h2>
-        <div id="storeChecks"></div>
-      </div>
-      <div class="panel">
-        <h2>Fiyat Aralığı (₺)</h2>
-        <div class="price-inputs">
-          <input id="minP" type="number" min="0" placeholder="En az" />
-          <input id="maxP" type="number" min="0" placeholder="En çok" />
+
+      <div class="cat-row" id="catStrip"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <label class="toggle-chip">
+            <input id="ship" type="checkbox" /> Kargo dahil
+          </label>
+          <button id="filterToggleBtn" type="button" class="btn" onclick="document.getElementById('filterDrawer').classList.toggle('open')">
+            Filtrele
+          </button>
+        </div>
+        <div class="toolbar-right">
+          <select id="sortSelect" class="select-clean" aria-label="Sıralama">
+            <option value="price_asc">En ucuz fiyat</option>
+            <option value="discount">En çok indirim</option>
+            <option value="savings">En yüksek fark</option>
+            <option value="price_desc">En yüksek fiyat</option>
+            <option value="title_asc">Alfabetik (A-Z)</option>
+          </select>
         </div>
       </div>
-    </aside>
+
+      <div id="filterDrawer" class="filter-drawer">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px;">En Ucuz Satıcı</div>
+          <div class="store-pills" id="storeChecks"></div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px;">Fiyat Aralığı (₺)</div>
+          <div class="price-pair">
+            <input id="minP" type="number" min="0" placeholder="En az" />
+            <span style="color:var(--muted);">–</span>
+            <input id="maxP" type="number" min="0" placeholder="En çok" />
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section>
-      <div class="sort-bar">
-        <div>
-          <h1 id="headingTitle" class="sort-title">Tüm Kitap Fiyatları</h1>
-          <div id="count" style="font-size:12.5px;color:var(--muted);margin-top:2px;"></div>
-        </div>
-        <div class="sort-tabs" id="sortTabs"></div>
-      </div>
       <div class="grid" id="grid"></div>
-      <div id="loadMoreWrap" style="margin-top:24px;display:flex;justify-content:center;"></div>
+      <div id="loadMoreWrap" style="padding-bottom:48px;display:flex;justify-content:center;"></div>
     </section>
   </main>
 
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;">
-      <span>© 2026 <strong style="color:var(--ink);">herbookvar</strong> — Bağımsız kitap fiyat karşılaştırma &amp; sipariş platformu (6698 KVKK · 6502 TKHK · 6563 E-Ticaret).</span>
-      <span>iletisim@herbookvar.com · hukuk@herbookvar.com</span>
+      <span>© 2026 <strong style="color:var(--ink);">herbookvar</strong> · 3.167 kitap · 5 mağaza · Cloudflare Korumalı</span>
+      <span>6698 KVKK · 6502 TKHK · iletisim@herbookvar.com</span>
     </div>
   </footer>
 
@@ -353,7 +368,7 @@
   <aside id="cartDrawer" class="drawer" aria-label="Alışveriş Sepeti">
     <div class="drawer-head">
       <strong style="font-size:16px;">Sepetim (<span id="drawerCount" class="tabular">0</span>)</strong>
-      <button type="button" class="btn" style="padding:6px 10px;" onclick="closeAll()">Kapat ✕</button>
+      <button type="button" class="btn" style="padding:5px 12px;" onclick="closeAll()">Kapat</button>
     </div>
     <div id="cartItems" class="drawer-body"></div>
     <div id="cartFoot" class="drawer-foot"></div>
@@ -361,8 +376,8 @@
 
   <div id="checkoutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
     <div class="drawer-head">
-      <strong id="checkoutTitle" style="font-size:16px;">Güvenli Ödeme ve Teslimat</strong>
-      <button type="button" class="btn" style="padding:6px 10px;" onclick="closeAll()">Kapat ✕</button>
+      <strong id="checkoutTitle" style="font-size:16px;">Ödeme ve Teslimat</strong>
+      <button type="button" class="btn" style="padding:5px 12px;" onclick="closeAll()">Kapat</button>
     </div>
     <div id="checkoutBody" class="modal-body"></div>
   </div>
@@ -370,7 +385,7 @@
   <div id="ordersModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
     <div class="drawer-head">
       <strong id="ordersTitle" style="font-size:16px;">Siparişlerim</strong>
-      <button type="button" class="btn" style="padding:6px 10px;" onclick="closeAll()">Kapat ✕</button>
+      <button type="button" class="btn" style="padding:5px 12px;" onclick="closeAll()">Kapat</button>
     </div>
     <div id="ordersBody" class="modal-body"></div>
   </div>
@@ -401,20 +416,12 @@
         ]
       };
     });
-    let liveResults = [];
-    let liveLoading = false;
-    const SORTS = [
-      { id: "price_asc", label: "En Ucuz" },
-      { id: "discount", label: "En Çok İndirim" },
-      { id: "savings", label: "En Yüksek Fark" },
-      { id: "price_desc", label: "En Pahalı" },
-      { id: "title_asc", label: "A-Z" }
-    ];
 
     let state = { q: "", cat: "Tümü", sort: "price_asc", ship: false, stores: [], min: "", max: "", limit: 32 };
     let cart = JSON.parse(localStorage.getItem("hbv_cart_v1") || "[]");
     let orders = JSON.parse(localStorage.getItem("hbv_orders_v1") || "[]");
     let payMethod = "card";
+    let liveLoading = false;
 
     const fmt = (n) => new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(n);
     const eff = (o) => Math.round((o.price + (state.ship ? o.shippingCost : 0)) * 100) / 100;
@@ -454,26 +461,24 @@
     }
 
     window.runLiveSearch = async () => {
-      const q = (document.getElementById("q").value || "").trim();
+      const q = (state.q || "").trim();
       if (q.length < 2) { showToast("Canlı arama için en az 2 harf yazın"); return; }
       liveLoading = true;
       showToast("D&R tüm kataloğunda canlı aranıyor...");
       try {
         const res = await fetch(LIVE_API + "?q=" + encodeURIComponent(q));
         const data = await res.json();
-        liveResults = Array.isArray(data.items) ? data.items : [];
-        if (liveResults.length > 0) {
-          for (const item of liveResults) {
-            if (!BOOKS.some((b) => b.title.toLowerCase() === item.title.toLowerCase())) {
-              BOOKS.unshift(item);
-            }
+        const items = Array.isArray(data.items) ? data.items : [];
+        if (items.length > 0) {
+          for (const item of items) {
+            if (!BOOKS.some((b) => b.title.toLowerCase() === item.title.toLowerCase())) BOOKS.unshift(item);
           }
-          showToast(liveResults.length + " canlı kitap D&R'dan çekildi!");
+          showToast(items.length + " canlı kitap D&R'dan eklendi");
         } else {
-          showToast("Canlı aramada ek sonuç bulunamadı.");
+          showToast("Canlı aramada ek sonuç bulunamadı");
         }
       } catch {
-        showToast("Canlı arama servisine ulaşılamadı.");
+        showToast("Canlı arama servisine ulaşılamadı");
       } finally {
         liveLoading = false;
         render();
@@ -491,18 +496,12 @@
       const existing = cart.find((i) => i.key === key);
       if (existing) existing.qty += 1;
       else cart.push({
-        key,
-        bookId: book.id,
-        title: book.title,
-        author: book.author,
-        coverData: book.coverData,
-        storeId: offer.storeId,
-        storeName: STORES[offer.storeId].name,
-        price: offer.price,
-        qty: 1
+        key, bookId: book.id, title: book.title, author: book.author,
+        coverData: book.coverData, storeId: offer.storeId,
+        storeName: STORES[offer.storeId].name, price: offer.price, qty: 1
       });
       saveCart();
-      showToast("Sepete eklendi: " + book.title + " (" + STORES[offer.storeId].shortName + ")");
+      showToast("Sepete eklendi · " + book.title);
     };
 
     window.changeQty = (key, delta) => {
@@ -524,7 +523,7 @@
       const body = document.getElementById("cartItems");
       const foot = document.getElementById("cartFoot");
       if (cart.length === 0) {
-        body.innerHTML = '<div style="text-align:center;padding:56px 16px;color:var(--muted);font-size:13.5px;">Sepetiniz şu an boş.<br/>Beğendiğiniz kitapları "Sepete Ekle" ile ekleyebilirsiniz.</div>';
+        body.innerHTML = '<div style="text-align:center;padding:64px 16px;color:var(--muted);font-size:13.5px;">Sepetiniz boş.</div>';
         foot.innerHTML = "";
         return;
       }
@@ -532,16 +531,16 @@
         <div class="cart-item">
           <img src="${i.coverData}" alt="${i.title}" />
           <div style="flex:1;min-width:0;">
-            <div style="font-size:13.5px;font-weight:700;line-height:1.3;">${i.title}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Satıcı: <strong style="color:var(--accent);">${i.storeName}</strong></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;">
+            <div style="font-size:13.5px;font-weight:600;line-height:1.3;">${i.title}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${i.storeName}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
               <div class="qty-box">
                 <button type="button" onclick="changeQty('${i.key}', -1)">−</button>
                 <span class="tabular">${i.qty}</span>
                 <button type="button" onclick="changeQty('${i.key}', 1)">+</button>
               </div>
-              <strong class="tabular" style="font-size:14.5px;">${fmt(i.price * i.qty)}</strong>
-              <button type="button" onclick="removeItem('${i.key}')" style="border:none;background:none;color:var(--danger);font-size:11.5px;font-weight:700;cursor:pointer;">Sil</button>
+              <strong class="tabular" style="font-size:14px;">${fmt(i.price * i.qty)}</strong>
+              <button type="button" onclick="removeItem('${i.key}')" style="border:none;background:none;color:var(--danger);font-size:11.5px;font-weight:600;cursor:pointer;">Sil</button>
             </div>
           </div>
         </div>
@@ -550,11 +549,11 @@
       const totals = computeCartTotals();
       foot.innerHTML = `
         <div style="font-size:13px;">
-          <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:var(--muted);"><span>Ürün Toplamı</span><strong class="tabular" style="color:var(--ink);">${fmt(totals.subtotal)}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--muted);"><span>Ara toplam</span><strong class="tabular" style="color:var(--ink);">${fmt(totals.subtotal)}</strong></div>
           <div style="display:flex;justify-content:space-between;margin-bottom:10px;color:var(--muted);"><span>Kargo</span><strong class="tabular" style="color:${totals.shipping===0?'var(--accent)':'var(--ink)'}">${totals.shipping === 0 ? "Ücretsiz" : fmt(totals.shipping)}</strong></div>
-          <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line);font-size:17px;"><strong>Genel Toplam</strong><strong class="tabular" style="color:var(--accent);">${fmt(totals.total)}</strong></div>
+          <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line);font-size:16px;"><strong>Toplam</strong><strong class="tabular">${fmt(totals.total)}</strong></div>
         </div>
-        <button type="button" class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px;font-size:14px;border-radius:10px;" onclick="openCheckout()">Ödemeye Geç &rsaquo;</button>
+        <button type="button" class="btn btn-dark" style="width:100%;margin-top:14px;padding:12px;font-size:13.5px;" onclick="openCheckout()">Ödemeye Geç</button>
       `;
     }
 
@@ -566,7 +565,6 @@
     };
 
     window.setPayMethod = (m) => { payMethod = m; renderCheckoutForm(); };
-
     window.fillTestCard = () => {
       document.getElementById("cName").value = "Ahmet Yılmaz";
       document.getElementById("cNum").value = "4543 6000 0000 0006";
@@ -577,10 +575,10 @@
     function renderCheckoutForm() {
       const totals = computeCartTotals();
       const cardSection = payMethod === "card" ? `
-        <div style="background:var(--surface-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="background:var(--stage);border-radius:12px;padding:14px;margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-            <span style="font-size:11px;font-weight:700;color:var(--gold);">Test / Demo Ödeme — Gerçek kart çekimi yapılmaz</span>
-            <button type="button" class="btn" style="padding:5px 10px;font-size:11px;border-radius:8px;" onclick="fillTestCard()">Test Kartı Doldur</button>
+            <span style="font-size:11px;font-weight:600;color:var(--muted);">Demo Ödeme · Gerçek kart çekimi yapılmaz</span>
+            <button type="button" class="btn" style="padding:4px 10px;font-size:11px;" onclick="fillTestCard()">Test Kartı Doldur</button>
           </div>
           <div class="field"><label>Kart Üzerindeki İsim</label><input id="cName" required placeholder="Ad Soyad" /></div>
           <div class="field"><label>Kart Numarası</label><input id="cNum" required maxlength="19" placeholder="4543 6000 0000 0006" /></div>
@@ -589,7 +587,7 @@
             <div class="field"><label>CVV</label><input id="cCvv" required maxlength="4" placeholder="123" /></div>
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label>Taksit Seçeneği</label>
+            <label>Taksit</label>
             <select id="cInst">
               <option value="Tek Çekim">Tek Çekim — ${fmt(totals.total)}</option>
               <option value="3 Taksit">3 Taksit — 3 × ${fmt(totals.total / 3)}</option>
@@ -598,17 +596,13 @@
           </div>
         </div>
       ` : payMethod === "cod" ? `
-        <div style="background:var(--surface-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;font-size:12.5px;">
-          <strong>Kapıda Nakit / Kart ile Ödeme:</strong> Kargo teslimatı sırasında kapıda ödeme yapabilirsiniz.
-        </div>
+        <div style="background:var(--stage);border-radius:12px;padding:14px;margin-bottom:14px;font-size:12.5px;">Kapıda nakit veya kart ile ödeme yapabilirsiniz.</div>
       ` : `
-        <div style="background:var(--surface-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;font-size:12.5px;">
-          <strong>Havale / EFT:</strong> Sipariş onayından sonra IBAN bilgileri ve sipariş kodunuz ekranda gösterilecektir.
-        </div>
+        <div style="background:var(--stage);border-radius:12px;padding:14px;margin-bottom:14px;font-size:12.5px;">Sipariş onayında IBAN ve sipariş kodunuz paylaşılır.</div>
       `;
 
       document.getElementById("checkoutBody").innerHTML = `
-        <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <form onsubmit="submitOrder(event)">
           <div class="grid-2">
             <div class="field"><label>Ad Soyad</label><input id="fName" required placeholder="Adınız Soyadınız" /></div>
             <div class="field"><label>Telefon</label><input id="fPhone" required placeholder="05XX XXX XX XX" /></div>
@@ -617,24 +611,18 @@
             <div class="field"><label>E-posta</label><input id="fEmail" type="email" required placeholder="ornek@eposta.com" /></div>
             <div class="field"><label>İl / İlçe</label><input id="fCity" required placeholder="İstanbul / Kadıköy" /></div>
           </div>
-          <div class="field"><label>Teslimat Adresi</label><textarea id="fAddr" rows="2" required placeholder="Mahalle, sokak, bina ve daire no"></textarea></div>
-
-          <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin:16px 0 8px;">Ödeme Yöntemi</div>
+          <div class="field"><label>Adres</label><textarea id="fAddr" rows="2" required placeholder="Mahalle, sokak, bina ve daire no"></textarea></div>
           <div class="pay-tabs">
-            <button type="button" class="pay-tab ${payMethod==='card'?'active':''}" onclick="setPayMethod('card')">Kredi / Banka Kartı</button>
-            <button type="button" class="pay-tab ${payMethod==='cod'?'active':''}" onclick="setPayMethod('cod')">Kapıda Ödeme</button>
-            <button type="button" class="pay-tab ${payMethod==='eft'?'active':''}" onclick="setPayMethod('eft')">Havale / EFT</button>
+            <button type="button" class="pay-tab ${payMethod==='card'?'active':''}" onclick="setPayMethod('card')">Kart</button>
+            <button type="button" class="pay-tab ${payMethod==='cod'?'active':''}" onclick="setPayMethod('cod')">Kapıda</button>
+            <button type="button" class="pay-tab ${payMethod==='eft'?'active':''}" onclick="setPayMethod('eft')">Havale</button>
           </div>
           ${cardSection}
-
-          <label class="check-row" style="margin:10px 0 16px;font-size:12px;">
-            <input type="checkbox" required />
-            <span>6502 sayılı Kanun kapsamında <strong>Ön Bilgilendirme Formu</strong> ve <strong>Mesafeli Satış Sözleşmesi</strong>'ni onaylıyorum.</span>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);margin:10px 0 16px;cursor:pointer;">
+            <input type="checkbox" required style="margin-top:2px;accent-color:var(--accent);" />
+            <span>6502 sayılı Kanun kapsamında Ön Bilgilendirme ve Mesafeli Satış Sözleşmesi'ni onaylıyorum.</span>
           </label>
-
-          <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;font-size:14px;border-radius:10px;">
-            Siparişi Tamamla (${fmt(totals.total)})
-          </button>
+          <button type="submit" class="btn btn-dark" style="width:100%;padding:12px;font-size:14px;">Siparişi Tamamla (${fmt(totals.total)})</button>
         </form>
       `;
     }
@@ -651,13 +639,11 @@
       const totals = computeCartTotals();
       const orderNo = "HBV-" + new Date().getFullYear() + "-" + Math.floor(100000 + Math.random() * 900000);
       const order = {
-        orderNo,
-        date: new Date().toLocaleString("tr-TR"),
+        orderNo, date: new Date().toLocaleString("tr-TR"),
         customer: document.getElementById("fName").value,
         city: document.getElementById("fCity").value,
-        method: payMethod === "card" ? "Kredi / Banka Kartı (Demo)" : payMethod === "cod" ? "Kapıda Ödeme" : "Havale / EFT",
-        items: [...cart],
-        totals
+        method: payMethod === "card" ? "Kart (Demo)" : payMethod === "cod" ? "Kapıda Ödeme" : "Havale / EFT",
+        items: [...cart], totals
       };
       orders = [order, ...orders].slice(0, 20);
       localStorage.setItem("hbv_orders_v1", JSON.stringify(orders));
@@ -666,18 +652,17 @@
 
       document.getElementById("checkoutBody").innerHTML = `
         <div style="text-align:center;padding:12px 0;">
-          <div style="width:52px;height:52px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:26px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">✓</div>
-          <h3 style="margin:0;color:var(--ink);font-size:20px;">Siparişiniz Alındı</h3>
-          <p style="font-size:13px;color:var(--muted);margin:6px 0 16px;">Sipariş Numaranız: <strong style="color:var(--accent);">${orderNo}</strong></p>
-          <div style="text-align:left;background:var(--surface-soft);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;margin-bottom:18px;">
+          <div style="width:48px;height:48px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">✓</div>
+          <h3 style="margin:0;font-size:19px;">Siparişiniz Alındı</h3>
+          <p style="font-size:13px;color:var(--muted);margin:6px 0 16px;">Sipariş No: <strong style="color:var(--ink);">${orderNo}</strong></p>
+          <div style="text-align:left;background:var(--stage);border-radius:12px;padding:14px;font-size:12.5px;margin-bottom:16px;">
             <div><strong>Alıcı:</strong> ${order.customer} (${order.city})</div>
-            <div><strong>Ödeme:</strong> ${order.method}</div>
-            <div><strong>Toplam Tutar:</strong> ${fmt(order.totals.total)}</div>
+            <div><strong>Ödeme:</strong> ${order.method} · <strong>${fmt(order.totals.total)}</strong></div>
             <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
-              ${order.items.map((i) => `<div>• ${i.title} × ${i.qty} (${i.storeName}) — ${fmt(i.price * i.qty)}</div>`).join("")}
+              ${order.items.map((i) => `<div>• ${i.title} × ${i.qty} (${i.storeName})</div>`).join("")}
             </div>
           </div>
-          <button type="button" class="btn btn-primary" style="padding:10px 22px;" onclick="closeAll()">Alışverişe Devam Et</button>
+          <button type="button" class="btn btn-dark" style="padding:10px 22px;" onclick="closeAll()">Alışverişe Devam Et</button>
         </div>
       `;
     };
@@ -685,23 +670,19 @@
     window.openOrders = () => {
       closeAll();
       const body = document.getElementById("ordersBody");
-      if (orders.length === 0) {
-        body.innerHTML = '<div style="text-align:center;padding:42px;color:var(--muted);font-size:13.5px;">Henüz tamamlanmış siparişiniz bulunmuyor.</div>';
-      } else {
-        body.innerHTML = orders.map((o) => `
-          <div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-size:12.5px;background:var(--surface-soft);">
+      body.innerHTML = orders.length === 0
+        ? '<div style="text-align:center;padding:42px;color:var(--muted);font-size:13.5px;">Henüz siparişiniz yok.</div>'
+        : orders.map((o) => `
+          <div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-size:12.5px;">
             <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-              <strong style="color:var(--accent);">${o.orderNo}</strong>
-              <span style="color:var(--muted);">${o.date}</span>
+              <strong>${o.orderNo}</strong><span style="color:var(--muted);">${o.date}</span>
             </div>
-            <div>${o.items.map((i) => `${i.title} × ${i.qty} (${i.storeName})`).join(", ")}</div>
+            <div style="color:var(--muted);">${o.items.map((i) => `${i.title} × ${i.qty}`).join(", ")}</div>
             <div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
-              <span style="color:var(--muted);">${o.method}</span>
-              <strong class="tabular">${fmt(o.totals.total)}</strong>
+              <span>${o.method}</span><strong class="tabular">${fmt(o.totals.total)}</strong>
             </div>
           </div>
         `).join("");
-      }
       document.getElementById("overlay").classList.add("open");
       document.getElementById("ordersModal").classList.add("open");
     };
@@ -717,11 +698,8 @@
       document.getElementById("catStrip").innerHTML = CATEGORIES.map((c) =>
         `<button type="button" class="cat-pill ${c === state.cat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
       ).join("");
-      document.getElementById("sortTabs").innerHTML = SORTS.map((s) =>
-        `<button type="button" class="sort-tab ${s.id === state.sort ? "active" : ""}" onclick="setSort('${s.id}')">${s.label}</button>`
-      ).join("");
       document.getElementById("storeChecks").innerHTML = Object.values(STORES).map((st) =>
-        `<label class="check-row"><input type="checkbox" ${state.stores.includes(st.id) ? "checked" : ""} onchange="toggleStore('${st.id}')" /> ${st.name}</label>`
+        `<label class="toggle-chip" style="font-size:12px;"><input type="checkbox" ${state.stores.includes(st.id) ? "checked" : ""} onchange="toggleStore('${st.id}')" /> ${st.name}</label>`
       ).join("");
     }
 
@@ -754,41 +732,41 @@
       else if (state.sort === "savings") list.sort((a, b) => b.diff - a.diff);
       else list.sort((a, b) => a.title.localeCompare(b.title, "tr-TR"));
 
-      document.getElementById("headingTitle").textContent = state.cat === "Tümü" ? "Tüm Kitap Fiyatları" : state.cat + " Kitapları";
       const shown = list.slice(0, state.limit);
-      document.getElementById("count").textContent = list.length + " kitap bulundu (" + shown.length + " gösteriliyor)";
+      document.getElementById("headingTitle").textContent = state.cat === "Tümü" ? "Kitaplar" : state.cat;
+      document.getElementById("count").textContent = list.length.toLocaleString("tr-TR") + " kitap";
+
       document.getElementById("grid").innerHTML = shown.map((b) => `
         <article class="card">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;min-height:22px;gap:6px;">
-              ${b.disc > 0 ? `<span class="badge tabular">-%${b.disc}</span>` : `<span style="font-size:11px;color:var(--muted);">${b.category}</span>`}
-              ${b.best.shippingCost === 0 ? `<span class="ship-tag">Ücretsiz Kargo</span>` : ""}
+            <div class="cover-stage">
+              ${b.disc > 0 ? `<span class="disc-tag tabular">-%${b.disc}</span>` : ""}
+              <img src="${b.coverData}" alt="${b.title}" loading="lazy" />
             </div>
-            <div class="cover"><img src="${b.coverData}" alt="${b.title}" loading="lazy" /></div>
-            <h3 class="title">${b.title}</h3>
+            <h2 class="title">${b.title}</h2>
             <p class="author">${b.author}</p>
           </div>
-          <div class="foot">
-            <div class="price-row">
+          <div class="card-bottom">
+            <div class="price-line">
               <span class="price tabular">${fmt(b.min)}</span>
-              <button type="button" class="fiyat-link" onclick="document.getElementById('o-${b.id}').classList.toggle('open')">5 satıcı &rsaquo;</button>
+              <button type="button" class="offers-toggle" onclick="document.getElementById('o-${b.id}').classList.toggle('open')">5 fiyat</button>
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:3px;">
-              <strong style="color:var(--ink);">${STORES[b.best.storeId].name}</strong>
-              ${b.diff > 0 ? `<span class="tabular" style="color:var(--gold);font-weight:700;">${fmt(b.diff)} fark</span>` : ""}
+            <div class="store-meta">
+              <span><strong>${STORES[b.best.storeId].name}</strong></span>
+              <span>${b.best.shippingCost === 0 ? "Ücretsiz kargo" : ""}</span>
             </div>
             <div id="o-${b.id}" class="offers">
-              ${b.sorted.map((o, i) => `<div class="offer-row">
-                <a href="${o.url}" target="_blank" rel="noopener noreferrer" style="color:${i===0?'var(--accent)':'var(--ink)'};font-weight:${i===0?700:500};text-decoration:none;">${STORES[o.storeId].shortName}</a>
+              ${b.sorted.map((o) => `<div class="offer-row">
+                <a href="${o.url}" target="_blank" rel="noopener noreferrer">${STORES[o.storeId].shortName}</a>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <strong class="tabular">${fmt(eff(o))}</strong>
-                  <button type="button" onclick="addToCart('${b.id}','${o.storeId}')" style="border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);border-radius:6px;font-size:10.5px;font-weight:700;padding:2px 7px;cursor:pointer;">+Sepet</button>
+                  <button type="button" onclick="addToCart('${b.id}','${o.storeId}')" style="border:1px solid var(--line-strong);background:transparent;color:var(--ink);border-radius:999px;font-size:10px;font-weight:600;padding:2px 7px;cursor:pointer;">+</button>
                 </div>
               </div>`).join("")}
             </div>
-            <div class="card-btns">
+            <div class="card-actions">
               <button type="button" class="add-btn" onclick="addToCart('${b.id}')">Sepete Ekle</button>
-              <a href="${b.best.url}" target="_blank" rel="noopener noreferrer" class="go-btn">Mağaza &rsaquo;</a>
+              <a href="${b.best.url}" target="_blank" rel="noopener noreferrer" class="ext-btn" title="Mağazaya git">↗</a>
             </div>
           </div>
         </article>
@@ -796,28 +774,30 @@
 
       const rem = list.length - shown.length;
       const liveBtn = state.q.trim().length >= 2
-        ? `<button type="button" class="btn btn-primary" style="padding:11px 22px;border-radius:999px;" onclick="runLiveSearch()">${liveLoading ? "Taranıyor..." : "D&R Tüm Kataloğunda Canlı Ara: “" + state.q.trim() + "”"}</button>`
+        ? `<button type="button" class="btn btn-dark" style="padding:10px 22px;" onclick="runLiveSearch()">${liveLoading ? "Taranıyor..." : "D&R'da Canlı Ara: “" + state.q.trim() + "”"}</button>`
         : "";
       document.getElementById("loadMoreWrap").innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-        ${rem > 0 ? `<button type="button" class="btn" style="padding:11px 24px;border-radius:999px;" onclick="loadMore()">Daha Fazla Kitap Göster (+${Math.min(32, rem)} / ${rem} kaldı)</button>` : ""}
+        ${rem > 0 ? `<button type="button" class="btn" style="padding:10px 22px;" onclick="loadMore()">Daha Fazla Göster (${rem} kaldı)</button>` : ""}
         ${liveBtn}
       </div>`;
     }
 
     window.loadMore = () => { state.limit += 32; render(); };
     window.setCat = (c) => { state.cat = c; state.limit = 32; renderControls(); render(); };
-    window.setSort = (s) => { state.sort = s; state.limit = 32; renderControls(); render(); };
     window.toggleStore = (id) => {
       state.stores = state.stores.includes(id) ? state.stores.filter((x) => x !== id) : [...state.stores, id];
-      state.limit = 32;
-      render();
+      state.limit = 32; render();
     };
-    document.getElementById("q").addEventListener("input", (e) => { state.q = e.target.value; state.limit = 32; render(); });
+    const syncSearch = (val) => { state.q = val; state.limit = 32; render(); };
+    document.getElementById("q").addEventListener("input", (e) => { document.getElementById("qMobile").value = e.target.value; syncSearch(e.target.value); });
+    document.getElementById("qMobile").addEventListener("input", (e) => { document.getElementById("q").value = e.target.value; syncSearch(e.target.value); });
     document.getElementById("searchBtn").addEventListener("click", () => runLiveSearch());
+    document.getElementById("searchBtnMob").addEventListener("click", () => runLiveSearch());
     document.getElementById("q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runLiveSearch(); } });
     document.getElementById("ship").addEventListener("change", (e) => { state.ship = e.target.checked; render(); });
-    document.getElementById("minP").addEventListener("input", (e) => { state.min = e.target.value; render(); });
-    document.getElementById("maxP").addEventListener("input", (e) => { state.max = e.target.value; render(); });
+    document.getElementById("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; state.limit = 32; render(); });
+    document.getElementById("minP").addEventListener("input", (e) => { state.min = e.target.value; state.limit = 32; render(); });
+    document.getElementById("maxP").addEventListener("input", (e) => { state.max = e.target.value; state.limit = 32; render(); });
     document.getElementById("cartBtn").addEventListener("click", () => openCart());
     document.getElementById("ordersBtn").addEventListener("click", () => openOrders());
     document.getElementById("themeBtn").addEventListener("click", () => {
